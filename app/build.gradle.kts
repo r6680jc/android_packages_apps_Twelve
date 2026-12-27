@@ -18,8 +18,11 @@ android {
         applicationId = "org.lineageos.twelve"
         minSdk = 30
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 36
+        versionName = "16"
+        ndk {
+            abiFilters += listOf("arm64-v8a")
+        }
     }
 
     buildTypes {
