@@ -20,9 +20,6 @@ android {
         targetSdk = 36
         versionCode = 36
         versionName = "16"
-        ndk {
-            abiFilters += listOf("arm64-v8a")
-        }
     }
 
     buildTypes {
