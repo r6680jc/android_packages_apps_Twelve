@@ -20,9 +20,9 @@ android_app {
     aaptflags: [
         // DO NOT EDIT THIS SECTION MANUALLY
         "--version-name",
-        "1.0",
+        "16",
         "--version-code",
-        "1",
+        "36",
     ],
 
     use_embedded_native_libs: true,
