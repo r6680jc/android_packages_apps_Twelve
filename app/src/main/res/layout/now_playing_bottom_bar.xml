@@ -32,7 +32,7 @@
             android:id="@+id/equalizerMaterialButton"
             style="@style/Theme.Twelve.NowPlayingFragment.BottomBarButton"
             android:tooltipText="@string/audio_effects"
-            app:icon="@drawable/ic_audiofx" />
+            app:icon="@drawable/ic_tune" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/visualizerMaterialButton"
