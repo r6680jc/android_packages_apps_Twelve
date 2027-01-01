@@ -39,6 +39,7 @@
             android:id="@+id/visualizerMaterialButton"
             style="@style/Theme.Twelve.NowPlayingFragment.BottomBarButton"
             android:tooltipText="@string/visualizer"
+            android:visibility="gone"
             app:icon="@drawable/ic_graphic_eq" />
 
         <com.google.android.material.button.MaterialButton
