@@ -52,15 +52,8 @@ class ViewActivity : AppCompatActivity(R.layout.activity_view) {
     private val currentTimestampTextView by lazy { findViewById<TextView>(R.id.currentTimestampTextView) }
     private val dummyThumbnailImageView by lazy { findViewById<ImageView>(R.id.dummyThumbnailImageView) }
     private val durationTimestampTextView by lazy { findViewById<TextView>(R.id.durationTimestampTextView) }
-    private val nextTrackMaterialButton by lazy { findViewById<MaterialButton>(R.id.nextTrackMaterialButton) }
     private val playPauseMaterialButton by lazy { findViewById<MaterialButton>(R.id.playPauseMaterialButton) }
-    private val playbackSpeedMaterialButton by lazy { findViewById<MaterialButton>(R.id.playbackSpeedMaterialButton) }
-    private val previousTrackMaterialButton by lazy { findViewById<MaterialButton>(R.id.previousTrackMaterialButton) }
     private val progressSlider by lazy { findViewById<Slider>(R.id.progressSlider) }
-    private val repeatMarkerImageView by lazy { findViewById<ImageView>(R.id.repeatMarkerImageView) }
-    private val repeatMaterialButton by lazy { findViewById<MaterialButton>(R.id.repeatMaterialButton) }
-    private val shuffleMarkerImageView by lazy { findViewById<ImageView>(R.id.shuffleMarkerImageView) }
-    private val shuffleMaterialButton by lazy { findViewById<MaterialButton>(R.id.shuffleMaterialButton) }
     private val thumbnailImageView by lazy { findViewById<ImageView>(R.id.thumbnailImageView) }
 
     // Progress slider state
@@ -96,26 +89,6 @@ class ViewActivity : AppCompatActivity(R.layout.activity_view) {
 
         playPauseMaterialButton.setOnClickListener {
             localPlayerViewModel.togglePlayPause()
-        }
-
-        playbackSpeedMaterialButton.setOnClickListener {
-            localPlayerViewModel.shufflePlaybackSpeed()
-        }
-
-        repeatMaterialButton.setOnClickListener {
-            localPlayerViewModel.toggleRepeatMode()
-        }
-
-        shuffleMaterialButton.setOnClickListener {
-            localPlayerViewModel.toggleShuffleMode()
-        }
-
-        previousTrackMaterialButton.setOnClickListener {
-            localPlayerViewModel.seekToPrevious()
-        }
-
-        nextTrackMaterialButton.setOnClickListener {
-            localPlayerViewModel.seekToNext()
         }
 
         intentsViewModel.onIntent(intent)
@@ -215,35 +188,6 @@ class ViewActivity : AppCompatActivity(R.layout.activity_view) {
                 }
 
                 launch {
-                    localPlayerViewModel.playbackParameters.collectLatest {
-                        playbackSpeedMaterialButton.text = getString(
-                            R.string.playback_speed_format,
-                            playbackSpeedFormatter.format(it.speed),
-                        )
-                    }
-                }
-
-                launch {
-                    localPlayerViewModel.repeatMode.collectLatest {
-                        repeatMaterialButton.setIconResource(
-                            when (it) {
-                                RepeatMode.NONE,
-                                RepeatMode.ALL -> R.drawable.ic_repeat
-
-                                RepeatMode.ONE -> R.drawable.ic_repeat_one
-                            }
-                        )
-                        repeatMarkerImageView.isVisible = it != RepeatMode.NONE
-                    }
-                }
-
-                launch {
-                    localPlayerViewModel.shuffleMode.collectLatest { shuffleModeEnabled ->
-                        shuffleMarkerImageView.isVisible = shuffleModeEnabled
-                    }
-                }
-
-                launch {
                     intentsViewModel.parsedIntent.collectLatest { parsedIntent ->
                         parsedIntent?.handle {
                             if (it.action != IntentsViewModel.ParsedIntent.Action.VIEW) {
@@ -283,26 +227,6 @@ class ViewActivity : AppCompatActivity(R.layout.activity_view) {
                         playPauseMaterialButton.isEnabled = it.contains(
                             Player.COMMAND_PLAY_PAUSE
                         )
-
-                        playbackSpeedMaterialButton.isEnabled = it.contains(
-                            Player.COMMAND_SET_SPEED_AND_PITCH
-                        )
-
-                        shuffleMaterialButton.isEnabled = it.contains(
-                            Player.COMMAND_SET_SHUFFLE_MODE
-                        )
-
-                        repeatMaterialButton.isEnabled = it.contains(
-                            Player.COMMAND_SET_REPEAT_MODE
-                        )
-
-                        previousTrackMaterialButton.isEnabled = it.contains(
-                            Player.COMMAND_SEEK_TO_PREVIOUS
-                        )
-
-                        nextTrackMaterialButton.isEnabled = it.contains(
-                            Player.COMMAND_SEEK_TO_NEXT
-                        )
                     }
                 }
             }
@@ -313,7 +237,5 @@ class ViewActivity : AppCompatActivity(R.layout.activity_view) {
         private val LOG_TAG = ViewActivity::class.simpleName!!
 
         private val decimalFormatSymbols = DecimalFormatSymbols(Locale.ROOT)
-
-        private val playbackSpeedFormatter = DecimalFormat("0.#", decimalFormatSymbols)
     }
 }
