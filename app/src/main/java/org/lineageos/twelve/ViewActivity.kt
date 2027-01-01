@@ -7,8 +7,6 @@ package org.lineageos.twelve
 
 import android.content.Intent
 import android.graphics.drawable.AnimatedVectorDrawable
-import android.icu.text.DecimalFormat
-import android.icu.text.DecimalFormatSymbols
 import android.os.Bundle
 import android.util.Log
 import android.widget.ImageView
@@ -29,11 +27,9 @@ import org.lineageos.twelve.ext.loadThumbnail
 import org.lineageos.twelve.ext.updateValueAndRange
 import org.lineageos.twelve.models.FlowResult
 import org.lineageos.twelve.models.MediaType
-import org.lineageos.twelve.models.RepeatMode
 import org.lineageos.twelve.utils.TimestampFormatter
 import org.lineageos.twelve.viewmodels.IntentsViewModel
 import org.lineageos.twelve.viewmodels.LocalPlayerViewModel
-import java.util.Locale
 import kotlin.math.roundToLong
 import kotlin.reflect.safeCast
 
@@ -235,7 +231,5 @@ class ViewActivity : AppCompatActivity(R.layout.activity_view) {
 
     companion object {
         private val LOG_TAG = ViewActivity::class.simpleName!!
-
-        private val decimalFormatSymbols = DecimalFormatSymbols(Locale.ROOT)
     }
 }
